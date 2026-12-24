@@ -97,7 +97,7 @@
       main {
         max-width: 560px;
         margin: 0 auto;
-        padding: 56px 20px 64px;
+        padding: 56px 20px 44px;
       }
       h1 {
         font-size: clamp(1.9rem, 6vw, 2.6rem);
@@ -174,6 +174,36 @@
         display: inline-block;
         padding: 10px 0;
       }
+      .foot {
+        width: calc(100% - 40px);
+        max-width: 520px;
+        margin: 0 auto;
+        padding: 22px 0 40px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px 20px;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .foot p { margin: 0; }
+      .foot ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 18px;
+      }
+      .foot a {
+        color: var(--ink);
+        font-weight: 600;
+        text-underline-offset: 3px;
+        display: inline-block;
+        padding: 10px 0;
+      }
       @media (prefers-reduced-motion: reduce) {
         a.cv { transition: none; }
         a.cv:hover, a.cv:focus-visible { transform: none; }
@@ -189,7 +219,7 @@
       "jobTitle": "Técnico de Software Móvil",
       "worksFor": {"@type": "Organization", "name": "FALCONTECH"},
       "address": {"@type": "PostalAddress", "addressLocality": "La Habana", "addressCountry": "CU"},
-      "sameAs": ["https://github.com/alainbit88"]
+      "sameAs": ["https://github.com/alainbit88", "https://www.linkedin.com/in/alain-bit-34758929b/"]
     }
     </script>
   </head>
@@ -220,5 +250,12 @@
       </nav>
       <p class="profile">Código y proyectos: <a href="https://github.com/alainbit88" rel="noopener noreferrer">github.com/alainbit88</a></p>
     </main>
+    <footer class="foot">
+      <p>© 2026 Alain Quintero García</p>
+      <ul aria-label="Perfiles">
+        <li><a href="https://github.com/alainbit88" rel="me noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/alain-bit-34758929b/" rel="me noopener noreferrer">LinkedIn</a></li>
+      </ul>
+    </footer>
   </body>
 </html>
