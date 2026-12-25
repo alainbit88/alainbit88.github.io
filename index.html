@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'sha256-YcIF7jS6EyPDjDkPKSJTSQ7AuGRfYts7Yib8UK9Zv9Q='; script-src 'none'; font-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'sha256-1nH10xQ+IGykMIlGwM2Vx4I3uwsxKkewB2EEU5pjqO8='; script-src 'none'; font-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -95,6 +95,38 @@
       }
       main:focus { outline: none; }
       hgroup { margin: 0; }
+      .avatar {
+        display: block;
+        width: 112px;
+        height: 112px;
+        margin: 0 0 22px;
+      }
+      .avatar img {
+        display: block;
+        width: 112px;
+        height: 112px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--surface);
+        box-shadow: 0 0 0 1px var(--line), var(--shadow);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .reveal {
+          animation: entrada 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+          animation-delay: calc(var(--i, 0) * 90ms + 80ms);
+        }
+        .r1 { --i: 1; }
+        .r2 { --i: 2; }
+        .r3 { --i: 3; }
+        .r4 { --i: 4; }
+        .r5 { --i: 5; }
+        .r6 { --i: 6; }
+        .r7 { --i: 7; }
+        .r8 { --i: 8; }
+        @keyframes entrada {
+          from { opacity: 0; transform: translateY(14px); }
+        }
+      }
       main {
         max-width: 560px;
         margin: 0 auto;
@@ -227,31 +259,35 @@
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <main id="contenido" tabindex="-1">
+      <picture class="avatar reveal">
+        <source srcset="/avatar.webp" type="image/webp" />
+        <img src="/avatar.png" width="256" height="256" alt="Alain Quintero García" />
+      </picture>
       <hgroup>
-        <h1>Alain Quintero García</h1>
-        <p class="now">
+        <h1 class="reveal r1">Alain Quintero García</h1>
+        <p class="now reveal r2">
           <span class="alias">También conocido como Alain Bit</span>
           <span class="role">Técnico de Software Móvil · FALCONTECH <span class="where">— La Habana, desde julio de 2025</span></span>
         </p>
       </hgroup>
-      <p class="intro">Mi currículo en tres versiones interactivas. Toca la que quieras ver:</p>
+      <p class="intro reveal r3">Mi currículo en tres versiones interactivas. Toca la que quieras ver:</p>
       <nav aria-label="Versiones del currículo">
-        <a class="cv gta" href="/curriculum-gta-6/" target="_blank" rel="noopener">
+        <a class="cv gta reveal r4" href="/curriculum-gta-6/" target="_blank" rel="noopener">
           <span class="phrase">Currículum GTA 6<span class="sr-only"> (se abre en una pestaña nueva)</span></span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
-        <a class="cv rdr" href="/curriculum-red-dead-redemption-2/" target="_blank" rel="noopener">
+        <a class="cv rdr reveal r5" href="/curriculum-red-dead-redemption-2/" target="_blank" rel="noopener">
           <span class="phrase">Currículum Red Dead Redemption 2<span class="sr-only"> (se abre en una pestaña nueva)</span></span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
-        <a class="cv cyber" href="/curriculum-cyberpunk/" target="_blank" rel="noopener">
+        <a class="cv cyber reveal r6" href="/curriculum-cyberpunk/" target="_blank" rel="noopener">
           <span class="phrase">Currículum Cyberpunk<span class="sr-only"> (se abre en una pestaña nueva)</span></span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
       </nav>
-      <p class="profile">Código y proyectos: <a href="https://github.com/alainbit88" rel="noopener noreferrer">github.com/alainbit88</a></p>
+      <p class="profile reveal r7">Código y proyectos: <a href="https://github.com/alainbit88" rel="noopener noreferrer">github.com/alainbit88</a></p>
     </main>
-    <footer class="foot">
+    <footer class="foot reveal r8">
       <p>© 2026 Alain Quintero García</p>
       <ul aria-label="Perfiles">
         <li><a href="https://github.com/alainbit88" rel="me noopener noreferrer">GitHub</a></li>
