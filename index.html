@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'sha256-1nH10xQ+IGykMIlGwM2Vx4I3uwsxKkewB2EEU5pjqO8='; script-src 'none'; font-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'sha256-qj8EJoWX2d+LIPlzsr9YCZnPNoBuHngBadGjzIT8uqc='; script-src 'none'; font-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -42,6 +42,9 @@
         --gta: #c4325c;
         --rdr: #a03423;
         --cyber: #8a6508;
+        --gta-glow: rgba(196, 50, 92, 0.32);
+        --rdr-glow: rgba(160, 52, 35, 0.3);
+        --cyber-glow: rgba(184, 134, 11, 0.36);
         --shadow: 0 2px 10px rgba(28, 26, 23, 0.08);
       }
       @media (prefers-color-scheme: dark) {
@@ -54,6 +57,9 @@
           --gta: #ff7d9c;
           --rdr: #e0705a;
           --cyber: #f5c518;
+          --gta-glow: rgba(255, 125, 156, 0.3);
+          --rdr-glow: rgba(224, 112, 90, 0.3);
+          --cyber-glow: rgba(245, 197, 24, 0.26);
           --shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
         }
       }
@@ -171,8 +177,24 @@
         box-shadow: var(--shadow);
         text-decoration: none;
         color: var(--ink);
-        transition: transform 0.15s ease, border-color 0.15s ease;
+        transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.25s ease;
+        -webkit-tap-highlight-color: transparent;
       }
+      a.cv .ico {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+      }
+      a.cv .ico svg { display: block; transition: transform 0.25s ease; }
+      a.cv:hover .ico svg, a.cv:focus-visible .ico svg, a.cv:active .ico svg {
+        transform: scale(1.08) rotate(-6deg);
+      }
+      a.cv .phrase { flex: 1; min-width: 0; }
       a.cv:hover, a.cv:focus-visible {
         transform: translateY(-2px);
       }
@@ -187,13 +209,24 @@
         font-family: system-ui, sans-serif;
         font-size: 1.3rem;
         flex: none;
+        transition: transform 0.2s ease;
       }
-      a.cv.gta .phrase, a.cv.gta .arrow { color: var(--gta); }
-      a.cv.gta:hover, a.cv.gta:focus-visible { border-color: var(--gta); }
-      a.cv.rdr .phrase, a.cv.rdr .arrow { color: var(--rdr); }
-      a.cv.rdr:hover, a.cv.rdr:focus-visible { border-color: var(--rdr); }
-      a.cv.cyber .phrase, a.cv.cyber .arrow { color: var(--cyber); }
-      a.cv.cyber:hover, a.cv.cyber:focus-visible { border-color: var(--cyber); }
+      a.cv:hover .arrow, a.cv:focus-visible .arrow, a.cv:active .arrow { transform: translateX(5px); }
+      a.cv.gta .phrase, a.cv.gta .arrow, a.cv.gta .ico { color: var(--gta); }
+      a.cv.gta:hover, a.cv.gta:focus-visible, a.cv.gta:active {
+        border-color: var(--gta);
+        box-shadow: 0 0 0 1px var(--gta), 0 10px 30px -8px var(--gta-glow), 0 0 22px var(--gta-glow);
+      }
+      a.cv.rdr .phrase, a.cv.rdr .arrow, a.cv.rdr .ico { color: var(--rdr); }
+      a.cv.rdr:hover, a.cv.rdr:focus-visible, a.cv.rdr:active {
+        border-color: var(--rdr);
+        box-shadow: 0 0 0 1px var(--rdr), 0 10px 30px -8px var(--rdr-glow), 0 0 22px var(--rdr-glow);
+      }
+      a.cv.cyber .phrase, a.cv.cyber .arrow, a.cv.cyber .ico { color: var(--cyber); }
+      a.cv.cyber:hover, a.cv.cyber:focus-visible, a.cv.cyber:active {
+        border-color: var(--cyber);
+        box-shadow: 0 0 0 1px var(--cyber), 0 10px 30px -8px var(--cyber-glow), 0 0 22px var(--cyber-glow);
+      }
       .profile {
         margin: 28px 0 0;
         font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -238,7 +271,8 @@
         padding: 10px 0;
       }
       @media (prefers-reduced-motion: reduce) {
-        a.cv { transition: none; }
+        a.cv, a.cv .arrow, a.cv .ico svg { transition: none; }
+        a.cv .arrow, a.cv .ico svg { transform: none !important; }
         a.cv:hover, a.cv:focus-visible { transform: none; }
       }
     </style>
@@ -273,14 +307,17 @@
       <p class="intro reveal r3">Mi currículo en tres versiones interactivas. Toca la que quieras ver:</p>
       <nav aria-label="Versiones del currículo">
         <a class="cv gta reveal r4" href="/curriculum-gta-6/" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="18" cy="6" r="2.6"/><path d="M10 21c.4-3.6 1-7 2-10"/><path d="M12 11c-1.6-2.4-4.4-3-7-2"/><path d="M12 11c-.2-2.8-2.2-4.8-5-5.2"/><path d="M12 11c1.6-1.8 4.2-2 6.4-.6"/><path d="M12 11c1.8.2 3.6 1.6 4.2 3.6"/><path d="M5 21h11"/></svg></span>
           <span class="phrase">Currículum GTA 6<span class="sr-only"> (se abre en una pestaña nueva)</span></span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
         <a class="cv rdr reveal r5" href="/curriculum-red-dead-redemption-2/" target="_blank" rel="noopener">
-          <span class="phrase">Currículum Red Dead Redemption 2<span class="sr-only"> (se abre en una pestaña nueva)</span></span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2.5 15.5c2.5 2.6 16.5 2.6 19 0"/><path d="M6.6 15.4c0-4.4 1.1-8.4 3.2-8.4 1.1 0 1.4 1 2.2 1s1.1-1 2.2-1c2.1 0 3.2 4 3.2 8.4"/><path d="M7 12.6c3.2.8 6.8.8 10 0"/></svg></span>
+          <span class="phrase">Currículum Red Dead Redemption&nbsp;2<span class="sr-only"> (se abre en una pestaña nueva)</span></span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
         <a class="cv cyber reveal r6" href="/curriculum-cyberpunk/" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="7" y="7" width="10" height="10" rx="1.6"/><rect x="10" y="10" width="4" height="4" rx=".6"/><path d="M9.5 7V4M12 7V4M14.5 7V4M9.5 20v-3M12 20v-3M14.5 20v-3M7 9.5H4M7 12H4M7 14.5H4M20 9.5h-3M20 12h-3M20 14.5h-3"/></svg></span>
           <span class="phrase">Currículum Cyberpunk<span class="sr-only"> (se abre en una pestaña nueva)</span></span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
